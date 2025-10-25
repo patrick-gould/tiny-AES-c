@@ -1,11 +1,16 @@
 #CC           = avr-gcc
 #CFLAGS       = -Wall -mmcu=atmega16 -Os -Wl,-Map,test.map
 #OBJCOPY      = avr-objcopy
-CC           = gcc
-LD           = gcc
-AR           = ar
-ARFLAGS      = rcs
-CFLAGS       = -Wall -Os -c
+CC=riscv64-unknown-elf-gcc
+LD=gcc
+OBJCOPY=riscv64-unknown-elf-objcopy
+OBJDUMP=riscv64-unknown-elf-objdump
+SIZE=riscv64-unknown-elf-size
+AR=riscv64-unknown-elf-ar rcs
+NM=riscv64-unknown-elf-nm
+ARFLAGS=rcs
+CFLAGS=-Wall -Os -c -ffunction-sections -fdata-sections -nostartfiles -mno-fdiv -Wl,--gc-sections -lm -lc -lgcc -lc
+CFLAGS      += -falign-functions=4 -falign-labels=4 -falign-loops=4 -falign-jumps=4
 LDFLAGS      = -Wall -Os -Wl,-Map,test.map
 ifdef AES192
 CFLAGS += -DAES192=1
